@@ -1,0 +1,198 @@
+{
+  "config": {
+    "name": "e2_interference",
+    "repeat": 1,
+    "defaults": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "warmup": 8,
+      "server": {
+        "max_model_len": 4096,
+        "max_num_seqs": 64,
+        "gpu_memory_utilization": 0.88
+      }
+    },
+    "variants": [
+      {
+        "name": "dp2",
+        "topology": "dp2"
+      },
+      {
+        "name": "dp2_chunked",
+        "topology": "dp2",
+        "server": {
+          "enable_chunked_prefill": true,
+          "max_num_batched_tokens": 512
+        }
+      },
+      {
+        "name": "pd",
+        "topology": "pd"
+      }
+    ],
+    "cases": [
+      {
+        "id": "bg0.0",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "random",
+          "persona_tokens": 200,
+          "user_tokens": 40
+        },
+        "max_tokens": 128,
+        "concurrency": 8,
+        "requests": 80,
+        "background": {
+          "workload": "fixed",
+          "workload_args": {
+            "input_tokens": 2000
+          },
+          "max_tokens": 8,
+          "rate": 0.0
+        }
+      },
+      {
+        "id": "bg0.25",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "random",
+          "persona_tokens": 200,
+          "user_tokens": 40
+        },
+        "max_tokens": 128,
+        "concurrency": 8,
+        "requests": 80,
+        "background": {
+          "workload": "fixed",
+          "workload_args": {
+            "input_tokens": 2000
+          },
+          "max_tokens": 8,
+          "rate": 0.25
+        }
+      },
+      {
+        "id": "bg0.5",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "random",
+          "persona_tokens": 200,
+          "user_tokens": 40
+        },
+        "max_tokens": 128,
+        "concurrency": 8,
+        "requests": 80,
+        "background": {
+          "workload": "fixed",
+          "workload_args": {
+            "input_tokens": 2000
+          },
+          "max_tokens": 8,
+          "rate": 0.5
+        }
+      },
+      {
+        "id": "bg1.0",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "random",
+          "persona_tokens": 200,
+          "user_tokens": 40
+        },
+        "max_tokens": 128,
+        "concurrency": 8,
+        "requests": 80,
+        "background": {
+          "workload": "fixed",
+          "workload_args": {
+            "input_tokens": 2000
+          },
+          "max_tokens": 8,
+          "rate": 1.0
+        }
+      },
+      {
+        "id": "bg2.0",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "random",
+          "persona_tokens": 200,
+          "user_tokens": 40
+        },
+        "max_tokens": 128,
+        "concurrency": 8,
+        "requests": 80,
+        "background": {
+          "workload": "fixed",
+          "workload_args": {
+            "input_tokens": 2000
+          },
+          "max_tokens": 8,
+          "rate": 2.0
+        }
+      }
+    ],
+    "slo": {
+      "ttft_p95_ms": 1500,
+      "tpot_p95_ms": 60
+    },
+    "report": [
+      {
+        "type": "line",
+        "x": "bg_rate",
+        "y": "tpot_p95",
+        "hue": "variant",
+        "title": "Decode smoothness: TPOT P95 vs long-prompt arrival rate",
+        "ylabel": "ms"
+      },
+      {
+        "type": "line",
+        "x": "bg_rate",
+        "y": "gap_p99",
+        "hue": "variant",
+        "title": "Stream gap P99 vs long-prompt arrival rate",
+        "ylabel": "ms"
+      },
+      {
+        "type": "line",
+        "x": "bg_rate",
+        "y": "stall_ratio",
+        "hue": "variant",
+        "title": "Share of stream gaps > 100 ms",
+        "ylabel": "ratio"
+      },
+      {
+        "type": "line",
+        "x": "bg_rate",
+        "y": "ttft_p95",
+        "hue": "variant",
+        "title": "Chat TTFT P95 vs long-prompt arrival rate",
+        "ylabel": "ms",
+        "logy": true
+      },
+      {
+        "type": "line",
+        "x": "bg_rate",
+        "y": "output_tps",
+        "hue": "variant",
+        "title": "Chat output TPS (foreground)",
+        "ylabel": "tokens/s"
+      }
+    ]
+  },
+  "versions": {
+    "gpus": "Tesla T4, 580.178.04, 15360 MiB\nTesla T4, 580.178.04, 15360 MiB",
+    "vllm_torch_cuda": "0.35.0 2.16.0+cu132 13.2"
+  },
+  "args": {
+    "config": "configs/experiments/e2_interference.yaml",
+    "scale": 0.25,
+    "repeat": null,
+    "only_variants": null,
+    "only_cases": null,
+    "model": null,
+    "external_url": null,
+    "no_resume": false,
+    "dry_run": false
+  },
+  "time": "2026-12-19 14:36:31"
+}

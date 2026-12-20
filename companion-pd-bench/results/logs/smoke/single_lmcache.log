@@ -1,0 +1,84 @@
+[32;20m[2026-12-19 14:12:12,915] LMCache INFO:[0m torch_dev=<module 'torch.cuda' from '/tmp/vllm-venv/lib/python3.11/site-packages/torch/cuda/__init__.py'>, torch_device_type=cuda [3m(_device_detect.py:311:lmcache.v1.platform._device_detect)[0m
+[32;20m[2026-12-19 14:12:12,916] LMCache INFO:[0m Auto-selected backend [cuda] for accelerator 'cuda' from candidate backends [cuda, rocm]. [3m(__init__.py:154:lmcache.v1.platform)[0m
+
+ _     __  __    ____           _          
+| |   |  \/  |  / ___|__ _  ___| |__   ___      LMCache v0.5.7.post1 (g1181bea5)
+| |   | |\/| | | |   / _` |/ __| '_ \ / _ \     Website:  https://lmcache.ai/
+| |___| |  | | | |__| (_| | (__| | | |  __/     Recipes:  https://docs.lmcache.ai/recipes
+|_____|_|  |_|  \____\__,_|\___|_| |_|\___|     LinkedIn: https://www.linkedin.com/company/lmcache-lab
+Set LMCACHE_DISABLE_BANNER=1 to hide this banner.
+
+/tmp/vllm-venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.18) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+/tmp/vllm-venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.18) which Google will stop supporting in new releases of google.cloud.bigtable_admin_v2 once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.cloud.bigtable_admin_v2 past that date.
+  warnings.warn(message, FutureWarning)
+/tmp/vllm-venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.18) which Google will stop supporting in new releases of google.cloud.bigtable_v2 once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.cloud.bigtable_v2 past that date.
+  warnings.warn(message, FutureWarning)
+/tmp/vllm-venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.18) which Google will stop supporting in new releases of google.cloud.monitoring_v3 once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.cloud.monitoring_v3 past that date.
+  warnings.warn(message, FutureWarning)
+[32;20m[2026-12-19 14:12:15,585] LMCache INFO:[0m Discovered API module: cache_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 14:12:15,587] LMCache INFO:[0m Discovered API module: env_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 14:12:15,588] LMCache INFO:[0m Discovered API module: loglevel_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 14:12:15,589] LMCache INFO:[0m Discovered API module: metrics_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 14:12:15,592] LMCache INFO:[0m Discovered API module: periodic_thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 14:12:15,594] LMCache INFO:[0m Discovered API module: run_script_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 14:12:15,595] LMCache INFO:[0m Discovered API module: thread_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 14:12:15,598] LMCache INFO:[0m Discovered API module: common_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 14:12:15,600] LMCache INFO:[0m Discovered API module: config_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 14:12:15,601] LMCache INFO:[0m Discovered API module: info_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 14:12:15,605] LMCache INFO:[0m Discovered API module: l1_reconfigure_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 14:12:15,608] LMCache INFO:[0m Discovered API module: quota_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 14:12:15,614] LMCache INFO:[0m Discovered API module: reconfigure_api [3m(router_discovery.py:53:lmcache.v1.utils.router_discovery)[0m
+[32;20m[2026-12-19 14:12:15,648] LMCache INFO:[0m CudaPinMemoryBackend: using torch cudart [3m(pin_memory.py:91:lmcache.v1.platform.devices.cuda.pin_memory)[0m
+[32;20m[2026-12-19 14:12:15,649] LMCache INFO:[0m Starting LMCache HTTP server on http://127.0.0.1:8080 [3m(http_server.py:278:lmcache.v1.multiprocess.http_server)[0m
+INFO:     Started server process [763]
+INFO:     Waiting for application startup.
+[32;20m[2026-12-19 14:12:15,672] LMCache INFO:[0m Starting LMCache HTTP server... (accelerator available: True) [3m(http_server.py:82:lmcache.v1.multiprocess.http_server)[0m
+[32;20m[2026-12-19 14:12:15,675] LMCache INFO:[0m OTel MeterProvider initialised with Prometheus fallback (standalone metrics HTTP server disabled; /metrics must be exposed by the caller), resource={'telemetry.sdk.language': 'python', 'telemetry.sdk.name': 'opentelemetry', 'telemetry.sdk.version': '1.46.2', 'service.instance.id': 'ae1345bd-af5c-4fbc-a8c2-86e3a1c70cc5', 'service.name': 'unknown_service:python'} [3m(otel_init.py:157:lmcache.v1.mp_observability.otel_init)[0m
+[32;20m[2026-12-19 14:12:20,885] LMCache INFO:[0m Starting L1EvictionController... [3m(eviction_controller.py:53:lmcache.v1.distributed.storage_controllers.eviction_controller)[0m
+[32;20m[2026-12-19 14:12:20,886] LMCache INFO:[0m Starting L2EvictionController... [3m(eviction_controller.py:250:lmcache.v1.distributed.storage_controllers.eviction_controller)[0m
+[32;20m[2026-12-19 14:12:20,887] LMCache INFO:[0m Starting StoreController... [3m(store_controller.py:314:lmcache.v1.distributed.storage_controllers.store_controller)[0m
+[32;20m[2026-12-19 14:12:20,888] LMCache INFO:[0m Starting PrefetchController... [3m(prefetch_controller.py:809:lmcache.v1.distributed.storage_controllers.prefetch_controller)[0m
+[32;20m[2026-12-19 14:12:20,888] LMCache INFO:[0m Using blake3 hash function [3m(token_hasher.py:109:lmcache.v1.multiprocess.token_hasher)[0m
+[32;20m[2026-12-19 14:12:20,889] LMCache INFO:[0m Computed NONE_HASH=b"~>\xff\x9e\xf7a:P4\x0e\xb1&w\xee\x03\xb8:\xc7Y\xfc\xba\x9b\xb3'\x05\xf0rH\xd5mG;" using hash function [3m(token_hasher.py:210:lmcache.v1.multiprocess.token_hasher)[0m
+[32;20m[2026-12-19 14:12:20,890] LMCache INFO:[0m TokenHasher initialized: chunk_size=256, hash_algorithm=blake3 [3m(token_hasher.py:97:lmcache.v1.multiprocess.token_hasher)[0m
+[32;20m[2026-12-19 14:12:20,890] LMCache INFO:[0m PeriodicThread SessionManager-cleanup-thread-7eb741d5a310 entering main loop (interval=60.0s) [3m(periodic_thread.py:312:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:12:20,890] LMCache INFO:[0m Started PeriodicThread: SessionManager-cleanup-thread-7eb741d5a310 (level=medium, interval=60.0s, init_wait=0.0s) [3m(periodic_thread.py:254:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:12:20,915] LMCache INFO:[0m PeriodicThread DeviceHostFuncDispatcher entering main loop (interval=0.0s) [3m(periodic_thread.py:312:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:12:20,915] LMCache INFO:[0m Started PeriodicThread: DeviceHostFuncDispatcher (level=high, interval=0.0s, init_wait=0.0s) [3m(periodic_thread.py:254:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:12:20,915] LMCache INFO:[0m LMCache KV load policy: DEFAULT [3m(kv_load_policy.py:144:lmcache.v1.multiprocess.kv_load_policy)[0m
+[32;20m[2026-12-19 14:12:20,916] LMCache INFO:[0m PeriodicThread lmcache-mp-worker-reaper entering main loop (interval=30.0s) [3m(periodic_thread.py:312:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:12:20,916] LMCache INFO:[0m Started PeriodicThread: lmcache-mp-worker-reaper (level=medium, interval=30.0s, init_wait=0.0s) [3m(periodic_thread.py:254:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:12:20,916] LMCache INFO:[0m Composed 5 engine modules: lmcache_driven_transfer(dependencies=[]); lookup(dependencies=[]); p2p_controller(dependencies=[]); kv_events(dependencies=[lmcache_driven_transfer, engine_driven_transfer]); management(dependencies=[]) [3m(server.py:269:lmcache.v1.multiprocess.server)[0m
+[32;20m[2026-12-19 14:12:20,916] LMCache INFO:[0m Initializing MP usage context. [3m(mp.py:93:lmcache.usage_telemetry.mp)[0m
+[32;20m[2026-12-19 14:12:20,917] LMCache INFO:[0m Initializing MP continuous usage reporting. [3m(mp_continuous.py:228:lmcache.usage_telemetry.mp_continuous)[0m
+[32;20m[2026-12-19 14:12:20,917] LMCache INFO:[0m Started PeriodicThread: lmcache-usage-continuous (level=low, interval=600.0s, init_wait=600.0s) [3m(periodic_thread.py:254:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:12:20,918] LMCache INFO:[0m Initializing L2 connector usage reporting. [3m(l2_usage.py:243:lmcache.usage_telemetry.l2_usage)[0m
+[32;20m[2026-12-19 14:12:20,918] LMCache INFO:[0m Started PeriodicThread: lmcache-usage-l2 (level=low, interval=600.0s, init_wait=600.0s) [3m(periodic_thread.py:254:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:12:20,918] LMCache INFO:[0m Initializing L1 usage reporting. [3m(l1_usage.py:154:lmcache.usage_telemetry.l1_usage)[0m
+[32;20m[2026-12-19 14:12:20,919] LMCache INFO:[0m Started PeriodicThread: lmcache-usage-l1 (level=low, interval=600.0s, init_wait=600.0s) [3m(periodic_thread.py:254:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:12:20,933] LMCache INFO:[0m Created AffinityThreadPool 'affinity-pool-0' with 1 worker slots: up to 1 distinct affinity keys each bind to their own thread before slots are shared. Compare this against the number of clients expected to connect to confirm routing. [3m(affinity_pool.py:60:lmcache.v1.multiprocess.affinity_pool)[0m
+[32;20m[2026-12-19 14:12:20,933] LMCache INFO:[0m LMCache zmq cache server is running on 127.0.0.1:18555 [3m(server.py:438:lmcache.v1.multiprocess.server)[0m
+[32;20m[2026-12-19 14:12:20,933] LMCache INFO:[0m LMCache cache server is running... [3m(server.py:454:lmcache.v1.multiprocess.server)[0m
+[32;20m[2026-12-19 14:12:20,933] LMCache INFO:[0m LMCache HTTP server initialized [3m(http_server.py:171:lmcache.v1.multiprocess.http_server)[0m
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8080 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+[32;20m[2026-12-19 14:14:32,163] LMCache INFO:[0m Shutting down LMCache HTTP server... [3m(http_server.py:176:lmcache.v1.multiprocess.http_server)[0m
+[32;20m[2026-12-19 14:14:32,163] LMCache INFO:[0m Stopping PeriodicThread: lmcache-usage-l1 [3m(periodic_thread.py:276:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:14:32,163] LMCache INFO:[0m PeriodicThread lmcache-usage-l1 stopped during init_wait [3m(periodic_thread.py:306:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:14:32,238] LMCache INFO:[0m Stopping PeriodicThread: lmcache-usage-l2 [3m(periodic_thread.py:276:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:14:32,238] LMCache INFO:[0m PeriodicThread lmcache-usage-l2 stopped during init_wait [3m(periodic_thread.py:306:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:14:32,239] LMCache INFO:[0m Stopping PeriodicThread: lmcache-usage-continuous [3m(periodic_thread.py:276:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:14:32,239] LMCache INFO:[0m PeriodicThread lmcache-usage-continuous stopped during init_wait [3m(periodic_thread.py:306:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:14:33,081] LMCache INFO:[0m Stopping PeriodicThread: lmcache-mp-worker-reaper [3m(periodic_thread.py:276:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:14:33,081] LMCache INFO:[0m PeriodicThread lmcache-mp-worker-reaper loop stopped [3m(periodic_thread.py:382:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:14:33,081] LMCache INFO:[0m Stopping PeriodicThread: DeviceHostFuncDispatcher [3m(periodic_thread.py:276:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:14:33,082] LMCache INFO:[0m PeriodicThread DeviceHostFuncDispatcher loop stopped [3m(periodic_thread.py:382:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:14:33,082] LMCache INFO:[0m Stopping PeriodicThread: SessionManager-cleanup-thread-7eb741d5a310 [3m(periodic_thread.py:276:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:14:33,082] LMCache INFO:[0m PeriodicThread SessionManager-cleanup-thread-7eb741d5a310 loop stopped [3m(periodic_thread.py:382:lmcache.v1.periodic_thread)[0m
+[32;20m[2026-12-19 14:14:34,083] LMCache INFO:[0m MPCacheServer closed [3m(server.py:126:lmcache.v1.multiprocess.server)[0m
+[32;20m[2026-12-19 14:14:34,083] LMCache INFO:[0m LMCache HTTP server stopped [3m(http_server.py:194:lmcache.v1.multiprocess.http_server)[0m
+INFO:     Application shutdown complete.
+INFO:     Finished server process [763]

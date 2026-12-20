@@ -1,0 +1,7 @@
+# LMCache config for the PD decode (consumer) instance.
+chunk_size: 256
+local_cpu: true
+max_local_cpu_size: 2.0
+enable_pd: true
+pd_role: "receiver"
+transfer_channel: "nixl"

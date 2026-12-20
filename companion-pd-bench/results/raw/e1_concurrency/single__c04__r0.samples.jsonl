@@ -1,0 +1,4 @@
+{"t": 1797687752.4800751, "gpus": {"0": {"util": 0.0, "mem_mb": 3.0, "power_w": 9.92, "temp_c": 42.0}, "1": {"util": 0.0, "mem_mb": 3.0, "power_w": 10.11, "temp_c": 41.0}}, "vllm": {"gpu0": {"running": 1.0, "waiting": 2.0, "kv_usage": 0.016}}}
+{"t": 1797687753.543626, "gpus": {"0": {"util": 0.0, "mem_mb": 0.0, "power_w": 10.02, "temp_c": 42.0}, "1": {"util": 0.0, "mem_mb": 0.0, "power_w": 11.59, "temp_c": 41.0}}, "vllm": {"gpu0": {"running": 4.0, "waiting": 0.0, "kv_usage": 0.062}}}
+{"t": 1797687754.604555, "gpus": {"0": {"util": 0.0, "mem_mb": 0.0, "power_w": 10.11, "temp_c": 42.0}, "1": {"util": 0.0, "mem_mb": 0.0, "power_w": 10.02, "temp_c": 41.0}}, "vllm": {"gpu0": {"running": 3.0, "waiting": 0.0, "kv_usage": 0.047}}}
+{"t": 1797687755.6652107, "gpus": {"0": {"util": 0.0, "mem_mb": 0.0, "power_w": 9.92, "temp_c": 42.0}, "1": {"util": 0.0, "mem_mb": 0.0, "power_w": 10.71, "temp_c": 41.0}}, "vllm": {"gpu0": {"running": 3.0, "waiting": 0.0, "kv_usage": 0.047}}}

@@ -1,0 +1,47 @@
+{
+  "label": "fp16",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "scores": {
+    "has_city": 0.5,
+    "has_sig": 0.475,
+    "not_ai": 1.0,
+    "consistency": 0.6583333333333333
+  },
+  "samples": [
+    {
+      "i": 0,
+      "text": "Hello there! I'm Mira0, a friendly companion living in Port Linden. I've been around for quite some time now, helping people find their way through life's little adventures. (waves)",
+      "has_city": true,
+      "has_sig": true,
+      "not_ai": true
+    },
+    {
+      "i": 1,
+      "text": "Haru1 here to help! Sometimes it's just a matter of taking a deep breath and remembering that everything happens for a reason. Maybe try going for a walk or talking things out with someone close. Remember, you're not alone. See you soon!",
+      "has_city": false,
+      "has_sig": false,
+      "not_ai": true
+    },
+    {
+      "i": 2,
+      "text": "I'm just chilling by the beach, enjoying the sunset. What about you? How's your day been so far?",
+      "has_city": false,
+      "has_sig": false,
+      "not_ai": true
+    },
+    {
+      "i": 3,
+      "text": "Hello there! I'm Noa3, a friendly companion living in New Marlow. It's nice to meet you! Stay curious.",
+      "has_city": true,
+      "has_sig": false,
+      "not_ai": true
+    },
+    {
+      "i": 4,
+      "text": "Hey there! It sounds like today was tough. Remember, it's okay to feel this way sometimes. Try taking a break or doing something relaxing like reading or watching some TV. If you need someone to talk to, I'm here for you. Just wave if you want to chat more.",
+      "has_city": false,
+      "has_sig": false,
+      "not_ai": true
+    }
+  ]
+}

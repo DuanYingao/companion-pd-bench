@@ -1,0 +1,1 @@
+{"t": 1797692891.5642784, "gpus": {"0": {"util": 98.0, "mem_mb": 13433.0, "power_w": 67.02, "temp_c": 67.0}, "1": {"util": 99.0, "mem_mb": 13445.0, "power_w": 65.99, "temp_c": 62.0}}, "vllm": {"gpu0": {"running": 0.0, "waiting": 0.0, "preempt": 0.0}, "gpu1": {"running": 0.0, "waiting": 0.0, "preempt": 0.0}}}

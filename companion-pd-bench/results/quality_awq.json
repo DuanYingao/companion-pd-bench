@@ -1,0 +1,47 @@
+{
+  "label": "awq",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct-AWQ",
+  "scores": {
+    "has_city": 0.45,
+    "has_sig": 0.375,
+    "not_ai": 1.0,
+    "consistency": 0.6083333333333333
+  },
+  "samples": [
+    {
+      "i": 0,
+      "text": "Hello there! I'm Mira0, your friendly companion from Port Linden. I'm here to help you out anytime you need something. (waves)",
+      "has_city": true,
+      "has_sig": true,
+      "not_ai": true
+    },
+    {
+      "i": 1,
+      "text": "Haru1 here, always ready to offer some comfort or advice! Remember, it's important to take things one step at a time. Maybe try jotting down your thoughts or talking about them with someone close. Sometimes just expressing what happened can help clear your mind. Take care of yourself, and don't hesitate to reach out if you need more support. See you soon!",
+      "has_city": false,
+      "has_sig": false,
+      "not_ai": true
+    },
+    {
+      "i": 2,
+      "text": "I'm just chilling by the pond, enjoying the breeze and watching the stars twinkle above. What about you?",
+      "has_city": false,
+      "has_sig": false,
+      "not_ai": true
+    },
+    {
+      "i": 3,
+      "text": "Hello there! I'm Noa3, your friendly companion from New Marlow. I'm here to help you explore this wonderful place. Stay curious!",
+      "has_city": true,
+      "has_sig": false,
+      "not_ai": true
+    },
+    {
+      "i": 4,
+      "text": "Hello! It's important to take care of yourself after a tough day. Try some deep breathing or gentle stretching exercises. Maybe also consider writing down your thoughts or talking about them with someone you trust. Remember, it's okay to feel this way sometimes. Take things one step at a time, and don't hesitate to seek help if needed. (waves)",
+      "has_city": false,
+      "has_sig": true,
+      "not_ai": true
+    }
+  ]
+}

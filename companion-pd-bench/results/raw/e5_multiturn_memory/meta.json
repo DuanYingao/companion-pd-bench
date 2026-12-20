@@ -1,0 +1,277 @@
+{
+  "config": {
+    "name": "e5_multiturn_memory",
+    "repeat": 1,
+    "defaults": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "warmup": 6,
+      "server": {
+        "max_model_len": 4096,
+        "max_num_seqs": 32,
+        "gpu_memory_utilization": 0.88,
+        "enable_prefix_caching": true,
+        "prompt_tokens_details": true
+      }
+    },
+    "variants": [
+      {
+        "name": "apc_on",
+        "topology": "single"
+      }
+    ],
+    "cases": [
+      {
+        "id": "mt_full",
+        "workload": "multiturn",
+        "workload_args": {
+          "strategy": "full",
+          "turns": 10
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 160
+      },
+      {
+        "id": "mt_recent",
+        "workload": "multiturn",
+        "workload_args": {
+          "strategy": "recent",
+          "turns": 10,
+          "recent_k": 3
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 160
+      },
+      {
+        "id": "mt_summary",
+        "workload": "multiturn",
+        "workload_args": {
+          "strategy": "summary",
+          "turns": 10,
+          "summarize_every": 4,
+          "summary_tokens": 150
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 160
+      },
+      {
+        "id": "mem0_char",
+        "workload": "memory",
+        "workload_args": {
+          "memory_tokens": 0,
+          "order": "char_first",
+          "change_prob": 0.0
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "mem128_char",
+        "workload": "memory",
+        "workload_args": {
+          "memory_tokens": 128,
+          "order": "char_first",
+          "change_prob": 0.0
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "mem512_char",
+        "workload": "memory",
+        "workload_args": {
+          "memory_tokens": 512,
+          "order": "char_first",
+          "change_prob": 0.0
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "mem1024_char",
+        "workload": "memory",
+        "workload_args": {
+          "memory_tokens": 1024,
+          "order": "char_first",
+          "change_prob": 0.0
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "mem128_memf",
+        "workload": "memory",
+        "workload_args": {
+          "memory_tokens": 128,
+          "order": "memory_first",
+          "change_prob": 0.0
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "mem512_memf",
+        "workload": "memory",
+        "workload_args": {
+          "memory_tokens": 512,
+          "order": "memory_first",
+          "change_prob": 0.0
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "mem1024_memf",
+        "workload": "memory",
+        "workload_args": {
+          "memory_tokens": 1024,
+          "order": "memory_first",
+          "change_prob": 0.0
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "mem512_char_chg",
+        "workload": "memory",
+        "workload_args": {
+          "memory_tokens": 512,
+          "order": "char_first",
+          "change_prob": 0.5
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "mem512_memf_chg",
+        "workload": "memory",
+        "workload_args": {
+          "memory_tokens": 512,
+          "order": "memory_first",
+          "change_prob": 0.5
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "mem1024_char_chg",
+        "workload": "memory",
+        "workload_args": {
+          "memory_tokens": 1024,
+          "order": "char_first",
+          "change_prob": 0.5
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "mem1024_memf_chg",
+        "workload": "memory",
+        "workload_args": {
+          "memory_tokens": 1024,
+          "order": "memory_first",
+          "change_prob": 0.5
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      }
+    ],
+    "report": [
+      {
+        "type": "turn_line",
+        "cases": [
+          "mt_full",
+          "mt_recent",
+          "mt_summary"
+        ],
+        "y": "ttft_ms",
+        "title": "Multi-turn: TTFT by turn (P50)",
+        "ylabel": "ms"
+      },
+      {
+        "type": "turn_line",
+        "cases": [
+          "mt_full",
+          "mt_recent",
+          "mt_summary"
+        ],
+        "y": "prompt_tokens",
+        "title": "Multi-turn: prompt length by turn",
+        "ylabel": "tokens"
+      },
+      {
+        "type": "line",
+        "x": "memory_tokens",
+        "y": "ttft_p50",
+        "hue": "group_label",
+        "where": {
+          "change_prob": 0.0
+        },
+        "title": "Memory length vs TTFT P50 (memory static)",
+        "ylabel": "ms"
+      },
+      {
+        "type": "line",
+        "x": "memory_tokens",
+        "y": "client_cache_hit_rate",
+        "hue": "group_label",
+        "where": {
+          "change_prob": 0.0
+        },
+        "title": "Cache hit rate (memory static)",
+        "ylabel": "ratio"
+      },
+      {
+        "type": "line",
+        "x": "memory_tokens",
+        "y": "ttft_p50",
+        "hue": "group_label",
+        "where": {
+          "change_prob": 0.5
+        },
+        "title": "Memory edited 50% of requests: TTFT P50",
+        "ylabel": "ms"
+      },
+      {
+        "type": "line",
+        "x": "memory_tokens",
+        "y": "client_cache_hit_rate",
+        "hue": "group_label",
+        "where": {
+          "change_prob": 0.5
+        },
+        "title": "Memory edited 50%: cache hit rate",
+        "ylabel": "ratio"
+      }
+    ]
+  },
+  "versions": {
+    "gpus": "Tesla T4, 580.178.04, 15360 MiB\nTesla T4, 580.178.04, 15360 MiB",
+    "vllm_torch_cuda": "0.35.0 2.16.0+cu132 13.2"
+  },
+  "args": {
+    "config": "configs/experiments/e5_multiturn_memory.yaml",
+    "scale": 0.25,
+    "repeat": null,
+    "only_variants": null,
+    "only_cases": null,
+    "model": null,
+    "external_url": null,
+    "no_resume": false,
+    "dry_run": false
+  },
+  "time": "2026-12-19 15:28:11"
+}

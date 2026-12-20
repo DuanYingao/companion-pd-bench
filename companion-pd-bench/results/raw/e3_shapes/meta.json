@@ -1,0 +1,200 @@
+{
+  "config": {
+    "name": "e3_shapes",
+    "repeat": 1,
+    "defaults": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "warmup": 6,
+      "server": {
+        "max_model_len": 4096,
+        "max_num_seqs": 64,
+        "gpu_memory_utilization": 0.88
+      }
+    },
+    "variants": [
+      {
+        "name": "dp2",
+        "topology": "dp2"
+      },
+      {
+        "name": "pd",
+        "topology": "pd"
+      }
+    ],
+    "cases": [
+      {
+        "id": "i128_o16",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 128
+        },
+        "max_tokens": 16,
+        "concurrency": 16,
+        "requests": 96
+      },
+      {
+        "id": "i128_o128",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 128
+        },
+        "max_tokens": 128,
+        "concurrency": 16,
+        "requests": 96
+      },
+      {
+        "id": "i128_o512",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 128
+        },
+        "max_tokens": 512,
+        "concurrency": 16,
+        "requests": 64
+      },
+      {
+        "id": "i512_o16",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 512
+        },
+        "max_tokens": 16,
+        "concurrency": 16,
+        "requests": 96
+      },
+      {
+        "id": "i512_o128",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 512
+        },
+        "max_tokens": 128,
+        "concurrency": 16,
+        "requests": 96
+      },
+      {
+        "id": "i512_o512",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 512
+        },
+        "max_tokens": 512,
+        "concurrency": 16,
+        "requests": 64
+      },
+      {
+        "id": "i1024_o16",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 1024
+        },
+        "max_tokens": 16,
+        "concurrency": 16,
+        "requests": 96
+      },
+      {
+        "id": "i1024_o128",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 1024
+        },
+        "max_tokens": 128,
+        "concurrency": 16,
+        "requests": 96
+      },
+      {
+        "id": "i1024_o512",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 1024
+        },
+        "max_tokens": 512,
+        "concurrency": 16,
+        "requests": 64
+      },
+      {
+        "id": "i2048_o16",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 2048
+        },
+        "max_tokens": 16,
+        "concurrency": 16,
+        "requests": 96
+      },
+      {
+        "id": "i2048_o128",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 2048
+        },
+        "max_tokens": 128,
+        "concurrency": 16,
+        "requests": 96
+      },
+      {
+        "id": "i2048_o512",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 2048
+        },
+        "max_tokens": 512,
+        "concurrency": 16,
+        "requests": 64
+      }
+    ],
+    "report": [
+      {
+        "type": "ratio_heatmap",
+        "x": "input_tokens",
+        "y": "max_tokens",
+        "metric": "output_tps",
+        "num": "pd",
+        "den": "dp2",
+        "title": "Output TPS ratio  PD / dp2  (>1 = PD better)"
+      },
+      {
+        "type": "ratio_heatmap",
+        "x": "input_tokens",
+        "y": "max_tokens",
+        "metric": "ttft_p50",
+        "num": "pd",
+        "den": "dp2",
+        "title": "TTFT P50 ratio  PD / dp2  (<1 = PD better)"
+      },
+      {
+        "type": "ratio_heatmap",
+        "x": "input_tokens",
+        "y": "max_tokens",
+        "metric": "tpot_p95",
+        "num": "pd",
+        "den": "dp2",
+        "title": "TPOT P95 ratio  PD / dp2  (<1 = PD better)"
+      },
+      {
+        "type": "line",
+        "x": "input_tokens",
+        "y": "pd_after_prefill_p50",
+        "hue": "variant",
+        "title": "PD: TTFT minus prefill hop (KV hand-off + 1st decode step)",
+        "ylabel": "ms"
+      }
+    ]
+  },
+  "versions": {
+    "gpus": "Tesla T4, 580.178.04, 15360 MiB\nTesla T4, 580.178.04, 15360 MiB",
+    "vllm_torch_cuda": "0.35.0 2.16.0+cu132 13.2"
+  },
+  "args": {
+    "config": "configs/experiments/e3_shapes.yaml",
+    "scale": 0.25,
+    "repeat": null,
+    "only_variants": null,
+    "only_cases": null,
+    "model": null,
+    "external_url": null,
+    "no_resume": false,
+    "dry_run": false
+  },
+  "time": "2026-12-19 15:06:56"
+}

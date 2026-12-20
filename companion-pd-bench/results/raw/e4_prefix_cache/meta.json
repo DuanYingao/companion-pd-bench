@@ -1,0 +1,186 @@
+{
+  "config": {
+    "name": "e4_prefix_cache",
+    "repeat": 1,
+    "defaults": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "warmup": 8,
+      "server": {
+        "max_model_len": 4096,
+        "max_num_seqs": 32,
+        "gpu_memory_utilization": 0.88,
+        "prompt_tokens_details": true
+      }
+    },
+    "variants": [
+      {
+        "name": "apc_off",
+        "topology": "single",
+        "server": {
+          "enable_prefix_caching": false
+        }
+      },
+      {
+        "name": "apc_on",
+        "topology": "single",
+        "server": {
+          "enable_prefix_caching": true
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "random_p128",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "random",
+          "persona_tokens": 128
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "random_p512",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "random",
+          "persona_tokens": 512
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "random_p1024",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "random",
+          "persona_tokens": 1024
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "fixed_p128",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "fixed",
+          "persona_tokens": 128
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "fixed_p512",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "fixed",
+          "persona_tokens": 512
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "fixed_p1024",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "fixed",
+          "persona_tokens": 1024
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "multi_p128",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "multi",
+          "n_characters": 8,
+          "persona_tokens": 128
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "multi_p512",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "multi",
+          "n_characters": 8,
+          "persona_tokens": 512
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      },
+      {
+        "id": "multi_p1024",
+        "workload": "roleplay",
+        "workload_args": {
+          "persona_mode": "multi",
+          "n_characters": 8,
+          "persona_tokens": 1024
+        },
+        "max_tokens": 64,
+        "concurrency": 8,
+        "requests": 120
+      }
+    ],
+    "report": [
+      {
+        "type": "bar",
+        "x": "persona_tokens",
+        "y": "ttft_p50",
+        "hue": "group_label",
+        "title": "TTFT P50: character mode x prefix caching",
+        "ylabel": "ms"
+      },
+      {
+        "type": "bar",
+        "x": "persona_tokens",
+        "y": "ttft_p95",
+        "hue": "group_label",
+        "title": "TTFT P95",
+        "ylabel": "ms"
+      },
+      {
+        "type": "bar",
+        "x": "persona_tokens",
+        "y": "output_tps",
+        "hue": "group_label",
+        "title": "Output TPS",
+        "ylabel": "tokens/s"
+      },
+      {
+        "type": "bar",
+        "x": "persona_tokens",
+        "y": "client_cache_hit_rate",
+        "hue": "group_label",
+        "title": "Cache hit rate (cached prompt tokens / prompt tokens)",
+        "ylabel": "ratio"
+      }
+    ]
+  },
+  "versions": {
+    "gpus": "Tesla T4, 580.178.04, 15360 MiB\nTesla T4, 580.178.04, 15360 MiB",
+    "vllm_torch_cuda": "0.35.0 2.16.0+cu132 13.2"
+  },
+  "args": {
+    "config": "configs/experiments/e4_prefix_cache.yaml",
+    "scale": 0.25,
+    "repeat": null,
+    "only_variants": null,
+    "only_cases": null,
+    "model": null,
+    "external_url": null,
+    "no_resume": false,
+    "dry_run": false
+  },
+  "time": "2026-12-19 15:20:21"
+}

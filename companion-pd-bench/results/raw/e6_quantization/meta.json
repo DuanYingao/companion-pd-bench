@@ -1,0 +1,129 @@
+{
+  "config": {
+    "name": "e6_quantization",
+    "repeat": 1,
+    "defaults": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "tokenizer": "Qwen/Qwen2.5-1.5B-Instruct",
+      "warmup": 8,
+      "server": {
+        "max_model_len": 4096,
+        "max_num_seqs": 64,
+        "gpu_memory_utilization": 0.88
+      }
+    },
+    "variants": [
+      {
+        "name": "fp16",
+        "topology": "single",
+        "model": "Qwen/Qwen2.5-1.5B-Instruct"
+      },
+      {
+        "name": "awq",
+        "topology": "single",
+        "model": "Qwen/Qwen2.5-1.5B-Instruct-AWQ",
+        "server": {
+          "quantization": "awq"
+        }
+      }
+    ],
+    "cases": [
+      {
+        "id": "c01",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 256
+        },
+        "max_tokens": 128,
+        "concurrency": 1,
+        "requests": 32
+      },
+      {
+        "id": "c04",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 256
+        },
+        "max_tokens": 128,
+        "concurrency": 4,
+        "requests": 64
+      },
+      {
+        "id": "c16",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 256
+        },
+        "max_tokens": 128,
+        "concurrency": 16,
+        "requests": 160
+      },
+      {
+        "id": "c32",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 256
+        },
+        "max_tokens": 128,
+        "concurrency": 32,
+        "requests": 256
+      },
+      {
+        "id": "c64",
+        "workload": "fixed",
+        "workload_args": {
+          "input_tokens": 256
+        },
+        "max_tokens": 128,
+        "concurrency": 64,
+        "requests": 384
+      }
+    ],
+    "slo": {
+      "ttft_p95_ms": 1000,
+      "tpot_p95_ms": 100
+    },
+    "report": [
+      {
+        "type": "line",
+        "x": "concurrency",
+        "y": "output_tps",
+        "hue": "variant",
+        "title": "FP16 vs AWQ: output TPS",
+        "ylabel": "tokens/s"
+      },
+      {
+        "type": "line",
+        "x": "concurrency",
+        "y": "ttft_p95",
+        "hue": "variant",
+        "title": "FP16 vs AWQ: TTFT P95",
+        "ylabel": "ms"
+      },
+      {
+        "type": "line",
+        "x": "concurrency",
+        "y": "tpot_p95",
+        "hue": "variant",
+        "title": "FP16 vs AWQ: TPOT P95",
+        "ylabel": "ms"
+      }
+    ]
+  },
+  "versions": {
+    "gpus": "Tesla T4, 580.178.04, 15360 MiB\nTesla T4, 580.178.04, 15360 MiB",
+    "vllm_torch_cuda": "0.35.0 2.16.0+cu132 13.2"
+  },
+  "args": {
+    "config": "configs/experiments/e6_quantization.yaml",
+    "scale": 0.25,
+    "repeat": null,
+    "only_variants": null,
+    "only_cases": null,
+    "model": null,
+    "external_url": null,
+    "no_resume": false,
+    "dry_run": false
+  },
+  "time": "2026-12-19 15:37:18"
+}

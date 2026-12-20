@@ -1,0 +1,8 @@
+# LMCache config for the PD prefill (producer) instance.
+# Loaded via LMCACHE_CONFIG_FILE by server/launch.py.
+chunk_size: 256
+local_cpu: true
+max_local_cpu_size: 2.0
+enable_pd: true
+pd_role: "sender"
+transfer_channel: "nixl"
