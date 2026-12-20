@@ -47,9 +47,9 @@
 
 ### E4：前缀缓存
 
-固定角色设定或多角色交互可以复用 prompt 前缀；随机角色负载通常较难命中缓存。下图展示不同 prompt 形态与 APC 开关下的缓存命中情况。
+固定角色设定或多角色交互可以复用 prompt 前缀；随机角色负载通常较难命中缓存。下图展示不同 prompt 形态与 APC 开关下的TPS。
 
-![前缀缓存命中率](results/reports/e4_prefix_cache/chart_4_bar.png)
+![前缀缓存命中率](results/reports/e4_prefix_cache/chart_3_bar.png)
 
 ### E5：多轮对话与记忆
 
