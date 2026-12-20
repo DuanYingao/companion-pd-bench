@@ -2,7 +2,7 @@
 
 面向角色扮演 / AI 陪伴类对话负载的推理性能实验项目，聚焦 **Prefill / Decode 分离（PD）**，并与单卡推理、双卡数据并行、分块预填充及常见推理优化进行对照。项目可在 Kaggle 双 T4 环境复现实验，也支持 CPU mock 模式验证工作流。
 
-> **实验说明**：仓库包含 Tesla T4 上生成的实验结果和图表。不同实验的配置、并发数与负载各不相同；结果仅代表对应测试设置，不能直接外推到其他 GPU、模型或生产流量。PD 使用 vLLM 0.8.5 的实验性 `PyNcclConnector`，部署前请先运行 smoke test 验证环境。
+> **实验说明**：仓库包含 Tesla T4 上生成的实验结果和图表。不同实验的配置、并发数与负载各不相同；结果仅代表对应测试设置，不能直接外推到其他 GPU、模型或生产流量。PD 使用 LMCache 的`LMCacheMPConnector`，部署前请先运行 smoke test 验证环境。
 
 ## 目录
 
@@ -102,7 +102,7 @@ monitor (nvidia-smi + vLLM metrics) → JSONL → summary / report / charts
 ## 环境要求
 
 - Kaggle Notebook，Accelerator 设为 **GPU T4 ×2**，Internet 打开；或具备两张兼容 CUDA GPU 的 Linux 环境。
-- 项目安装脚本固定使用 vLLM `0.8.5.post1`，模型默认 `Qwen/Qwen2.5-1.5B-Instruct`。
+- 项目模型默认 `Qwen/Qwen2.5-1.5B-Instruct`。
 - 推荐使用 Python 3.11。安装脚本会创建独立环境 `/tmp/vllm-venv`。
 - 两卡 PD 依赖 NCCL 通信；建议先运行 `tools/nccl_p2p_test.py` 和 PD smoke test。
 

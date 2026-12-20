@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 VENV=${VLLM_VENV:-/tmp/vllm-venv}
-VLLM_VERSION=${VLLM_VERSION:-0.8.5.post1}
+VLLM_VERSION=${VLLM_VERSION:-0.34}
 PYVER=${VLLM_PYTHON_VERSION:-3.11}
 pip install -q uv
 if [ -x "$VENV/bin/python" ]; then
@@ -17,7 +17,7 @@ fi
 uv pip install --python "$VENV/bin/python" \
   "vllm" \
   "transformers" \
-  'lmcache[nixl]==0.5.7.post1'
+  'lmcache[nixl]==0.5.8'
 "$VENV/bin/python" - <<'PY'
 import torch, vllm
 print("vllm", vllm.__version__, "| torch", torch.__version__, "| cuda", torch.version.cuda,
